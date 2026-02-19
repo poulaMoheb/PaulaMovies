@@ -7,7 +7,7 @@ console.log("main url :", mainURL)
 // this is the main url :: https://api.themoviedb.org/3/
 //https://api.themoviedb.org/3/movie/top_rated?api_key=<<api_key>>
 export const getMovies = (condition, page, onSucceess, onError, onFinally) => {
-    axios.get(`${mainURL}/movie/${condition}${AuthKey}&page=${page}`)
+    axios.get(`${mainURL}movie/${condition}${AuthKey}&page=${page}`)
         .then((res) => {
             onSucceess(res)
         })

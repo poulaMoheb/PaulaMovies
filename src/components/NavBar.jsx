@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate, } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { GoogleLogin } from '@react-oauth/google';
 import jwt_Decode from 'jwt-decode';
@@ -8,7 +8,6 @@ import jwt_Decode from 'jwt-decode';
 function NavBar() {
     let navigate = useNavigate()
     const [SearchInput, setSearchInput] = useState("")
-    const [urlLocation, setUrlLoaction] = useState("")
 
     const viewSearch = () => {
         navigate({
@@ -32,27 +31,50 @@ function NavBar() {
     //     );
     // }, [])
     useEffect(() => {
-        setUrlLoaction(window.location.toString())
-    }, [urlLocation])
+        // keep for potential future location-based effects
+        window.location.toString()
+    }, [])
 
 
 
     return (
-        <nav id="navbar-example2" className="navbar navbar-black bg-black px-3">
-            <div className="container h-100">
+        <nav id="navbar-example2" className="navbar NavBar px-3">
+            <div className="container h-100 d-flex align-items-center justify-content-between">
                 <div className="d-flex">
                     <h2 className='poula ms-2 mt-2'>Poula</h2>
                     <h1 className='movies'>Movies</h1>
                 </div>
                 <ul className="nav nav-pills">
                     <li className="nav-item">
-                        <NavLink className={`nav-link `} style={isActive => ({ color: isActive ? "red" : "" })} to="/">Top Rated</NavLink>
+                        <NavLink
+                            to="/"
+                            end
+                            className={({ isActive }) =>
+                                isActive ? 'nav-link NavActive' : 'nav-link'
+                            }
+                        >
+                            Top Rated
+                        </NavLink>
                     </li>
                     <li className="nav-item">
-                        <NavLink className="nav-link" style={isActive => ({ color: isActive ? "red" : "" })} to="/">Popular</NavLink>
+                        <NavLink
+                            to="/"
+                            className={({ isActive }) =>
+                                isActive ? 'nav-link NavActive' : 'nav-link'
+                            }
+                        >
+                            Popular
+                        </NavLink>
                     </li>
                     <li className="nav-item">
-                        <NavLink className="nav-link" style={isActive => ({ color: isActive ? "red" : "" })} to="/ContactUs">Contact us</NavLink>
+                        <NavLink
+                            to="/ContactUs"
+                            className={({ isActive }) =>
+                                isActive ? 'nav-link NavActive' : 'nav-link'
+                            }
+                        >
+                            Contact us
+                        </NavLink>
                     </li>
                     {/* <li className="nav-link">
                         <GoogleOAuthProvider clientId="467601357531-7s1mrl773f4f72asooo2gk53aal93kvs.apps.googleusercontent.com">
@@ -68,9 +90,18 @@ function NavBar() {
                         </GoogleOAuthProvider>
                     </li> */}
                 </ul>
-                <form className="d-flex flex-row">
-                    <input className="form-control me-2" value={SearchInput} onChange={(e) => setSearchInput(e.target.value)} type="search" placeholder="Search" aria-label="Search" />
-                    <button className="btn btn-outline-success" onClick={viewSearch} type="submit">Search</button>
+                <form className="d-flex flex-row" onSubmit={(e) => { e.preventDefault(); viewSearch(); }}>
+                    <input
+                        className="form-control me-2 Search"
+                        value={SearchInput}
+                        onChange={(e) => setSearchInput(e.target.value)}
+                        type="search"
+                        placeholder="Search for a movie..."
+                        aria-label="Search"
+                    />
+                    <button className="btn btn-outline-success searchbtn" type="submit">
+                        Search
+                    </button>
                 </form>
             </div>
         </nav>
